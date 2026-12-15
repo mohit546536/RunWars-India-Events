@@ -1,0 +1,16 @@
+{
+  "name": "runwars-india-events",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated discovery, normalization, and validation pipeline for the RunWars India Fitness Events JSON catalog.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch-events.mjs",
+    "fetch:dry-run": "node scripts/fetch-events.mjs --dry-run",
+    "validate": "node scripts/validate-events.mjs events.json",
+    "test": "node --test tests/events-pipeline.test.mjs"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "description": "Registry of evaluated fitness event sources for RunWars-India-Events. Only sources with clearly permitted automated public-feed access are enabled for scheduled GitHub Actions runs.",
+  "lastReviewedAt": "2026-12-15",
+  "sources": [
+    {
+      "id": "afi-wp-json",
+      "name": "Athletics Federation of India",
+      "organization": "Athletics Federation of India",
+      "type": "wp-json",
+      "url": "https://indianathletics.in/wp-json/custom/v1/events",
+      "detailsUrl": "https://indianathletics.in/afi-events/",
+      "enabled": true,
+      "priority": 85,
+      "legalNotes": "ONLY enabled automated source. robots.txt explicitly sets User-agent: *, Content-Signal: search=yes,ai-train=no,use=reference, and Allow: / (blocking only internal search ?s=, /search/, and h2h=). Public unauthenticated WordPress REST JSON endpoint with no CAPTCHA/login. Terms and Conditions (indianathletics.in/terms-and-conditions/) cover seminar/workshop/course registrations only and do not prohibit referencing event calendar listings. Note: X-Robots-Tag: noindex is set on the JSON endpoint (standard WordPress REST behavior for search engines). Pipeline uses max 2 polite read-only requests every 12h, excludes overseas meets and 01-Jan-70 sentinel dates, never uses content for AI training, and never marks registration open."
+    },
+    {
+      "id": "aims-ics",
+      "name": "AIMS Official Race Calendar",
+      "organization": "Association of International Marathons and Distance Races",
+      "type": "icalendar",
+      "url": "https://aims-worldrunning.org/events.ics",
+      "detailsUrl": "https://aims-worldrunning.org/calendar.html",
+      "enabled": false,
+      "priority": 90,
+      "verifyOrganizerHttps": true,
+      "rejectionReason": "Disabled for scheduled automation after RFC 9309 compliance review: robots.txt specifies Disallow: /events (a prefix match that covers /events.ics) and blocks curl/Wget. Although calendar.html and privacy.html invite users to subscribe to webcal://aims-worldrunning.org/events.ics in a personal calendar app, no republication license is granted for automated redistribution in a public JSON catalog (footer states © AIMS 2026). Existing valid events are preserved in sources/manual-events.json as manually reviewed records."
+    },
+    {
+      "id": "itf-calendar",
+      "name": "Indian Triathlon Federation",
+      "organization": "Indian Triathlon Federation",
+      "type": "html-allowlisted",
+      "url": "https://www.triathlonindia.com/events/event-calendar",
+      "detailsUrl": "https://www.triathlonindia.com/events/event-calendar",
+      "enabled": false,
+      "priority": 80,
+      "rejectionReason": "Disabled for scheduled automation: permission to view a public HTML page is distinct from permission to automate extraction and republication. No official API, RSS, or iCalendar feed exists; robots.txt blocks /itf-api; /events/event-calendar serves cache-control: private, no-cache, no-store; no Terms/open-data license exists (/terms, /privacy return 404); and footer states © Indian Triathlon Federation. All Rights Reserved. Existing valid 2027 events are preserved in sources/manual-events.json for manual review."
+    },
+    {
+      "id": "cfi-events",
+      "name": "Cycling Federation of India",
+      "organization": "Cycling Federation of India",
+      "type": "html-allowlisted",
+      "url": "https://www.cfiindia.in/events",
+      "detailsUrl": "https://www.cfiindia.in/events",
+      "enabled": false,
+      "priority": 75,
+      "rejectionReason": "Disabled for scheduled automation: while robots.txt allows / (disallowing /admin/), no official API, RSS, iCalendar feed, or open-data republication permission is published. /terms-and-conditions currently mirrors the Privacy Policy, and footer states © Copyright 2026 Cycling Federation of India. All Rights Reserved. Existing valid December 2026 events are preserved in sources/manual-events.json for manual review."
+    },
+    {
+      "id": "world-triathlon-api",
+      "name": "World Triathlon Developer API",
+      "organization": "World Triathlon",
+      "type": "rest-api-key-required",
+      "url": "https://api.triathlon.org/v1/events",
+      "detailsUrl": "https://developers.triathlon.org/",
+      "enabled": false,
+      "priority": 95,
+      "rejectionReason": "Requires registered developer API key (HTTP 401 without credentials). World Triathlon Terms prohibit automated scraping without prior written permission. Can be enabled in a future update if you register a key and store it as a GitHub Actions secret."
+    },
+    {
+      "id": "world-athletics",
+      "name": "World Athletics Calendar",
+      "organization": "World Athletics",
+      "type": "unsupported",
+      "url": "https://worldathletics.org/competition/calendar-results",
+      "detailsUrl": "https://worldathletics.org/competition/calendar-results",
+      "enabled": false,
+      "priority": 0,
+      "rejectionReason": "No open public REST/GraphQL API for developers; RSS feeds are editorial/news-only rather than structured event calendars."
+    },
+    {
+      "id": "bookmyrace",
+      "name": "BookMyRace",
+      "organization": "BookMyRace",
+      "type": "rejected",
+      "url": "https://bookmyrace.in/events",
+      "enabled": false,
+      "priority": 0,
+      "rejectionReason": "No official public API, RSS, or iCalendar feed. Terms prohibit unlawful scraping."
+    },
+    {
+      "id": "bookmyrun",
+      "name": "BookMyRun",
+      "organization": "BookMyRun",
+      "type": "rejected",
+      "url": "https://www.bookmyrun.com/",
+      "enabled": false,
+      "priority": 0,
+      "rejectionReason": "No official public API, RSS, or iCalendar feed. Intellectual property rights reserved."
+    },
+    {
+      "id": "bibevents",
+      "name": "BibEvents",
+      "organization": "BibEvents",
+      "type": "rejected",
+      "url": "https://bibevents.com/",
+      "enabled": false,
+      "priority": 0,
+      "rejectionReason": "No official public API, RSS, or iCalendar feed. Intellectual property rights reserved."
+    },
+    {
+      "id": "runindia",
+      "name": "RunIndia",
+      "organization": "RunIndia",
+      "type": "rejected",
+      "url": "https://www.runindia.in/events",
+      "enabled": false,
+      "priority": 0,
+      "rejectionReason": "Terms of Use explicitly prohibit bots/scrapers/crawlers, systematic database creation, copying listings/images, and deep-linking without written consent."
+    },
+    {
+      "id": "fit-india",
+      "name": "Fit India Portal",
+      "organization": "Ministry of Youth Affairs and Sports",
+      "type": "rejected",
+      "url": "https://fitindia.gov.in/",
+      "enabled": false,
+      "priority": 0,
+      "rejectionReason": "Returns HTTP 403 Forbidden to automated requests (including robots.txt). Pipeline never bypasses access restrictions."
+    },
+    {
+      "id": "audax-india",
+      "name": "Audax India Randonneurs",
+      "organization": "Audax India Randonneurs",
+      "type": "rejected",
+      "url": "https://www.audaxindia.in/",
+      "enabled": false,
+      "priority": 0,
+      "rejectionReason": "No public REST API, RSS feed, or iCalendar (.ics) feed available."
+    },
+    {
+      "id": "cyclingfederationofindia-org",
+      "name": "cyclingfederationofindia.org",
+      "organization": "Unknown (NOT Cycling Federation of India)",
+      "type": "rejected",
+      "url": "https://www.cyclingfederationofindia.org/",
+      "enabled": false,
+      "priority": 0,
+      "rejectionReason": "Verified as a hijacked/non-official gambling domain. Use only https://www.cfiindia.in/ for the official Cycling Federation of India."
+    }
+  ]
+}
