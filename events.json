@@ -1,28 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T11:03:22.721Z",
+  "updatedAt": "2026-12-19T05:19:35.695Z",
   "events": [
-    {
-      "id": "cfi-track-asia-cup-uci-class-1-2026-12-16",
-      "name": "Track Asia Cup, UCI class 1",
-      "category": "Track Cycling",
-      "description": "Official Cycling Federation of India calendar listing (New Delhi, Delhi). Check licensing and entry procedure on cfiindia.in.",
-      "date": "2026-12-16",
-      "endDate": "2026-12-18",
-      "city": "New Delhi",
-      "state": "Delhi",
-      "venue": "IG Sports Complex, New Delhi",
-      "distance": "",
-      "registrationFee": "",
-      "registrationStatus": "unknown",
-      "organizer": "Cycling Federation of India",
-      "sourceName": "Cycling Federation of India",
-      "sourceUrl": "https://www.cfiindia.in/events",
-      "registrationUrl": "https://www.cfiindia.in/events",
-      "imageUrl": "",
-      "lastVerifiedAt": "2026-12-15T11:01:35.579Z",
-      "isVirtual": false
-    },
     {
       "id": "aims-7275",
       "name": "Indore Marathon",
